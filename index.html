@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marttech — Desenvolvimento de Software Sob Medida</title>
+  <meta name="description" content="Precisa de um sistema ou software? A Marttech cria soluções sob medida para micro e pequenas empresas. Da pequena ideia à grande solução digital." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* ============================================
+       DESIGN TOKENS & RESET
+       ============================================ */
+    :root {
+      --navy: #0B1A2E;
+      --navy-deep: #0A0E1A;
+      --orange: #E8650A;
+      --orange-hover: #FF8A3D;
+      --orange-10: rgba(232, 101, 10, 0.1);
+      --orange-15: rgba(232, 101, 10, 0.15);
+      --orange-20: rgba(232, 101, 10, 0.2);
+      --white: #FFFFFF;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-300: #D1D5DB;
+      --gray-400: #9CA3AF;
+      --gray-500: #6B7280;
+      --gray-600: #4B5563;
+      --gray-700: #374151;
+      --gray-800: #1F2937;
+      --gray-900: #111827;
+      --font-heading: 'Sora', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.25rem;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--gray-900);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul, ol { list-style: none; }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    @media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .container { padding: 0 2rem; } }
+
+    /* Utility classes */
+    .font-heading { font-family: var(--font-heading); }
+    .text-orange { color: var(--orange); }
+    .bg-orange { background-color: var(--orange); }
+    .bg-navy { background-color: var(--navy); }
+
+    /* Eyebrow pattern */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow-line {
+      width: 3rem;
+      height: 1px;
+      background: var(--orange);
+    }
+    .eyebrow-text {
+      color: var(--orange);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: var(--font-body);
+    }
+
+    /* Section spacing */
+    .section-padding {
+      padding: 7rem 0;
+    }
+    @media (min-width: 1024px) {
+      .section-padding { padding: 9rem 0; }
+    }
+
+    /* Grid helpers */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-2 { gap: 4rem; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Card base */
+    .card {
+      background: var(--white);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      transition: all 0.5s ease;
+    }
+    .card:hover {
+      border-color: rgba(232, 101, 10, 0.3);
+      box-shadow: 0 10px 25px rgba(232, 101, 10, 0.05);
+    }
+
+    /* Card dark */
+    .card-dark {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      transition: all 0.5s ease;
+    }
+    .card-dark:hover {
+      border-color: rgba(232, 101, 10, 0.3);
+      background: rgba(232, 101, 10, 0.08);
+    }
+
+    /* Icon box */
+    .icon-box {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-xl);
+      background: var(--orange-10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      transition: background 0.5s ease;
+    }
+    .card:hover .icon-box,
+    .card-dark:hover .icon-box {
+      background: var(--orange-20);
+    }
+    .icon-box svg,
+    .icon-box i {
+      color: var(--orange);
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Icon box small */
+    .icon-box-sm {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.5rem;
+      background: var(--orange-10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      transition: background 0.5s ease;
+    }
+    .card:hover .icon-box-sm {
+      background: var(--orange-20);
+    }
+    .icon-box-sm svg {
+      color: var(--orange);
+      width: 22px;
+      height: 22px;
+    }
+
+    /* CTA Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 1rem 2rem;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      border-radius: var(--radius-lg);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      box-shadow: 0 10px 30px rgba(232, 101, 10, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Section divider (top line) */
+    .section-divider-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gray-200), transparent);
+    }
+
+    /* Transition gradients */
+    .transition-to-light {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5rem;
+      background: linear-gradient(to bottom, transparent, #f8f9fb);
+    }
+    .transition-from-light {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5rem;
+      background: linear-gradient(to bottom, #f8f9fb, transparent);
+    }
+
+    /* Trust badges */
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.75rem;
+      background: var(--orange-10);
+      border: 1px solid rgba(232, 101, 10, 0.2);
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .trust-badge svg {
+      width: 14px;
+      height: 14px;
+      color: var(--orange);
+    }
+
+    /* Floating label inputs */
+    .form-group {
+      position: relative;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1.25rem 1rem 0.5rem;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-family: var(--font-body);
+      color: var(--gray-900);
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: rgba(232, 101, 10, 0.5);
+      box-shadow: 0 0 0 3px rgba(232, 101, 10, 0.1);
+    }
+    .form-group label {
+      position: absolute;
+      left: 1rem;
+      top: 0.5rem;
+      font-size: 0.6875rem;
+      color: var(--gray-400);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .form-group textarea {
+      resize: none;
+    }
+
+    /* Grid pattern background */
+    .grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Star rating */
+    .star { color: #FACC15; fill: #FACC15; width: 14px; height: 14px; }
+    .star-sm { color: #FACC15; fill: #FACC15; width: 12px; height: 12px; }
+
+    /* Bold + underline emphasis */
+    .emphasis {
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--orange);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 100;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+      animation: pulse-whatsapp 2s infinite;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+    }
+    .whatsapp-btn svg { width: 28px; height: 28px; color: white; }
+    @keyframes pulse-whatsapp {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.6), 0 0 0 10px rgba(37, 211, 102, 0.1); }
+    }
+
+    /* ============================================
+       NAVBAR
+       ============================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: 80px;
+      transition: all 0.5s ease;
+    }
+    .navbar.transparent {
+      background: transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.6);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .navbar-logo img {
+      height: 40px;
+      width: auto;
+      transition: all 0.3s ease;
+    }
+    .navbar-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+    .navbar-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+    .navbar.transparent .navbar-links a { color: rgba(255,255,255,0.8); }
+    .navbar.transparent .navbar-links a:hover { color: white; }
+    .navbar.transparent .navbar-links a.active { color: var(--orange); }
+    .navbar.scrolled .navbar-links a { color: var(--gray-500); }
+    .navbar.scrolled .navbar-links a:hover { color: var(--gray-900); }
+    .navbar.scrolled .navbar-links a.active { color: var(--orange); }
+    .navbar-cta {
+      margin-left: 1rem;
+      padding: 0.625rem 1.5rem;
+      background: var(--orange);
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .navbar-cta:hover {
+      background: var(--orange-hover);
+      box-shadow: 0 4px 15px rgba(232, 101, 10, 0.25);
+    }
+    .navbar-mobile-toggle {
+      display: flex;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .navbar.transparent .navbar-mobile-toggle svg { color: white; }
+    .navbar.scrolled .navbar-mobile-toggle svg { color: var(--gray-600); }
+    .navbar-mobile-toggle svg { width: 24px; height: 24px; }
+    .navbar-mobile {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .navbar-mobile.open { display: flex; }
+    .navbar.transparent .navbar-mobile {
+      background: rgba(11, 26, 46, 0.95);
+      backdrop-filter: blur(20px);
+    }
+    .navbar.scrolled .navbar-mobile {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--gray-200);
+    }
+    .navbar-mobile a {
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+    }
+    .navbar.transparent .navbar-mobile a { color: rgba(255,255,255,0.8); }
+    .navbar.scrolled .navbar-mobile a { color: var(--gray-600); }
+    .navbar-mobile .navbar-cta {
+      margin-left: 0;
+      margin-top: 0.5rem;
+      text-align: center;
+      padding: 0.75rem 1.5rem;
+    }
+    /* Scroll progress bar */
+    .scroll-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--orange), var(--orange-hover));
+      transition: width 0.1s linear;
+      z-index: 51;
+    }
+    @media (min-width: 1024px) {
+      .navbar-links { display: flex; }
+      .navbar-mobile-toggle { display: none; }
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--navy);
+      overflow: hidden;
+      padding: 8rem 0 5rem;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+    }
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11,26,46,0.97) 0%, rgba(11,26,46,0.85) 50%, rgba(11,26,46,0.95) 100%);
+    }
+    .hero .container {
+      position: relative;
+      z-index: 10;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 1rem;
+      background: rgba(232, 101, 10, 0.12);
+      border: 1px solid rgba(232, 101, 10, 0.25);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow svg { width: 16px; height: 16px; color: var(--orange); }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 2.25rem;
+      line-height: 1.15;
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .hero h1 { font-size: 3rem; }
+    }
+    @media (min-width: 1280px) {
+      .hero h1 { font-size: 3.5rem; }
+    }
+    .hero h1 .orange-line {
+      display: block;
+      color: var(--orange);
+      position: relative;
+    }
+    .hero h1 .orange-line::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, var(--orange), transparent);
+      border-radius: 2px;
+    }
+    .hero-sub {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      max-width: 540px;
+    }
+    .hero-sub strong { color: rgba(255,255,255,0.85); }
+    .hero-sub-small {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 2rem;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hero-badges .trust-badge span { color: rgba(255,255,255,0.6); }
+
+    /* Hero form */
+    .hero-form-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-2xl);
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+    }
+    @media (min-width: 1024px) {
+      .hero-form-card { padding: 2.5rem; }
+    }
+    .hero-form-card .form-accent {
+      position: absolute;
+      top: 0;
+      left: 2rem;
+      right: 2rem;
+      height: 3px;
+      background: linear-gradient(to right, var(--orange), var(--orange-hover));
+      border-radius: 0 0 9999px 9999px;
+    }
+    .hero-form-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: white;
+      margin-bottom: 0.375rem;
+    }
+    .hero-form-card .form-sub {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1.75rem;
+    }
+    .hero-form-card .form-group input,
+    .hero-form-card .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.1);
+      color: white;
+    }
+    .hero-form-card .form-group input:focus,
+    .hero-form-card .form-group textarea:focus {
+      border-color: rgba(232, 101, 10, 0.5);
+      box-shadow: 0 0 0 3px rgba(232, 101, 10, 0.15);
+    }
+    .hero-form-card .form-group label {
+      color: rgba(255,255,255,0.35);
+    }
+    .hero-form-card .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .hero-form-card .form-row { grid-template-columns: 1fr 1fr; }
+    }
+    .hero-form-card .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .hero-form-card .form-microcopy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-form-card .form-microcopy span {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .hero-form-card .form-microcopy svg {
+      width: 11px;
+      height: 11px;
+      color: rgba(232, 101, 10, 0.6);
+    }
+
+    /* ============================================
+       PAIN POINTS SECTION
+       ============================================ */
+    .pain-section {
+      position: relative;
+      background: var(--gray-50);
+      overflow: hidden;
+    }
+    .pain-section .bg-accent {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255, 237, 213, 0.3), transparent, transparent);
+      pointer-events: none;
+    }
+    .pain-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.5rem;
+      line-height: 1.4;
+      color: var(--gray-900);
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .pain-heading { font-size: 2rem; }
+    }
+    .pain-heading .emphasis-orange {
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--orange);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+    }
+    .pain-amplify {
+      font-size: 1.125rem;
+      color: var(--gray-500);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    .pain-amplify .emphasis-orange {
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--orange);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      color: var(--gray-700);
+    }
+    .pain-cta-text {
+      font-size: 1rem;
+      color: var(--gray-400);
+    }
+    .pain-cta-text a {
+      color: var(--orange);
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .pain-cta-text a:hover { color: var(--orange-hover); }
+    .pain-image {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .pain-image img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    @media (min-width: 1024px) {
+      .pain-image img { height: 400px; }
+    }
+    .pain-image .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,24,39,0.8), rgba(17,24,39,0.2), transparent);
+    }
+    .pain-image .overlay-text {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+    }
+    .pain-image .overlay-text p:first-child {
+      color: white;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .pain-image .overlay-text p:last-child {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.875rem;
+    }
+
+    /* ============================================
+       SOLUTION SECTION
+       ============================================ */
+    .solution-section {
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .solution-section .bg-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 33%;
+      height: 100%;
+      background: linear-gradient(to left, rgba(255, 237, 213, 0.25), transparent);
+      pointer-events: none;
+    }
+    .solution-dashboard {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      margin-bottom: 5rem;
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .solution-dashboard img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    @media (min-width: 640px) { .solution-dashboard img { height: 320px; } }
+    @media (min-width: 1024px) { .solution-dashboard img { height: 420px; } }
+    .solution-dashboard .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,24,39,0.8), rgba(17,24,39,0.2), transparent);
+    }
+    .solution-dashboard .overlay-text {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+    }
+    .solution-dashboard .overlay-text p:first-child {
+      color: white;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+    }
+    .solution-dashboard .overlay-text p:last-child {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.875rem;
+    }
+
+    /* Before/After in cards */
+    .before-after { margin-bottom: 1.25rem; }
+    .before-after .before {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      font-size: 0.9375rem;
+      margin-bottom: 0.625rem;
+    }
+    .before-after .before .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .before-after .before span {
+      color: var(--gray-400);
+      text-decoration: line-through;
+    }
+    .before-after .after {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      font-size: 0.9375rem;
+    }
+    .before-after .after .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .before-after .after span {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      border-top: 1px solid var(--gray-200);
+      padding-top: 3.5rem;
+    }
+    .stats-bar .stat { text-align: center; }
+    .stats-bar .stat-value {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 2.5rem;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+    @media (min-width: 1024px) {
+      .stats-bar .stat-value { font-size: 3rem; }
+    }
+    .stats-bar .stat-label {
+      color: var(--gray-500);
+      font-size: 0.875rem;
+    }
+
+    /* ============================================
+       SEGMENTS SECTION
+       ============================================ */
+    .segments-section {
+      position: relative;
+      background: rgba(249, 250, 251, 0.5);
+      overflow: hidden;
+    }
+    .segments-section .bg-accent {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255, 237, 213, 0.15), transparent, transparent);
+      pointer-events: none;
+    }
+    .segment-example {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--gray-100);
+      font-size: 0.75rem;
+      color: rgba(232, 101, 10, 0.8);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.5s ease;
+    }
+    .card:hover .segment-example {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       DIFFERENTIALS SECTION
+       ============================================ */
+    .diff-section {
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .diff-result {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      margin-bottom: 1rem;
+    }
+    .diff-result .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+    .diff-result span {
+      color: rgba(232, 101, 10, 0.8);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.025em;
+    }
+    .card .hover-line {
+      position: absolute;
+      bottom: 0;
+      left: 1rem;
+      right: 1rem;
+      height: 2px;
+      background: linear-gradient(to right, transparent, rgba(232, 101, 10, 0.4), transparent);
+      transform: scaleX(0);
+      transition: transform 0.5s ease;
+    }
+    .card:hover .hover-line {
+      transform: scaleX(1);
+    }
+
+    /* ============================================
+       PROCESS SECTION (DARK)
+       ============================================ */
+    .process-section {
+      position: relative;
+      background: var(--navy);
+      overflow: hidden;
+    }
+    .process-timeline {
+      position: relative;
+      max-width: 48rem;
+      margin: 0 auto;
+    }
+    .process-timeline .timeline-line {
+      position: absolute;
+      left: 27px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(232, 101, 10, 0.4), rgba(255,255,255,0.1), transparent);
+    }
+    .process-step {
+      position: relative;
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .process-step:last-child { margin-bottom: 0; }
+    .process-step .step-node {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+    .process-step .step-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: all 0.5s ease;
+    }
+    .process-step:hover .step-icon {
+      border-color: rgba(232, 101, 10, 0.4);
+      background: rgba(232, 101, 10, 0.15);
+    }
+    .process-step .step-icon svg {
+      width: 22px;
+      height: 22px;
+      color: rgba(255,255,255,0.4);
+      transition: color 0.5s ease;
+    }
+    .process-step:hover .step-icon svg { color: var(--orange); }
+    .process-step .step-number {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(232, 101, 10, 0.3);
+    }
+    .process-step .step-content {
+      flex: 1;
+      padding-top: 0.25rem;
+    }
+    .process-step .step-benefit {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background: var(--orange-15);
+      color: var(--orange-hover);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.025em;
+      margin-bottom: 0.75rem;
+    }
+    .process-step .step-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+    .process-step .step-desc {
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+    .process-step .step-highlight {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.875rem;
+      font-style: italic;
+    }
+
+    /* ============================================
+       SOCIAL PROOF SECTION
+       ============================================ */
+    .social-section {
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .social-section .bg-accent {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent, rgba(255, 237, 213, 0.1), transparent);
+      pointer-events: none;
+    }
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.625rem 1rem;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+    }
+    .google-badge .score {
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--gray-900);
+    }
+    .google-badge .source {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+    }
+    .testimonial-featured {
+      background: var(--gray-50);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      border-radius: var(--radius-2xl);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 1024px) {
+      .testimonial-featured { padding: 2.5rem; }
+    }
+    .testimonial-featured blockquote {
+      font-family: var(--font-heading);
+      font-weight: 500;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--gray-800);
+      margin-bottom: 2rem;
+    }
+    @media (min-width: 1024px) {
+      .testimonial-featured blockquote { font-size: 1.25rem; }
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .testimonial-author .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+    .testimonial-author .name {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--gray-900);
+    }
+    .testimonial-author .reviews {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+    }
+    .team-image {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      min-height: 340px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .team-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 340px;
+    }
+    .team-image .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,24,39,0.8), rgba(17,24,39,0.2), transparent);
+    }
+    .team-image .overlay-text {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem;
+    }
+    .team-image .overlay-text p:first-child {
+      color: white;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin-bottom: 0.25rem;
+    }
+    .team-image .overlay-text p:last-child {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.875rem;
+    }
+
+    /* ============================================
+       CTA SECTION (DARK)
+       ============================================ */
+    .cta-section {
+      position: relative;
+      background: var(--navy);
+      overflow: hidden;
+    }
+    .cta-section .form-card {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: 2rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    @media (min-width: 1024px) {
+      .cta-section .form-card { padding: 2.5rem; }
+    }
+    .cta-section .form-card .form-accent {
+      position: absolute;
+      top: 0;
+      left: 2rem;
+      right: 2rem;
+      height: 3px;
+      background: linear-gradient(to right, var(--orange), var(--orange-hover));
+      border-radius: 0 0 9999px 9999px;
+    }
+    .cta-section .form-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--gray-900);
+      margin-bottom: 0.375rem;
+    }
+    .cta-section .form-card .form-sub {
+      font-size: 0.875rem;
+      color: var(--gray-400);
+      margin-bottom: 1.75rem;
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .contact-info .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .contact-info .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 0.5rem;
+      background: var(--orange-15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-info .contact-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--orange);
+    }
+    .contact-info .contact-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.125rem;
+    }
+    .contact-info .contact-value {
+      color: white;
+      font-weight: 500;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      background: var(--navy-deep);
+    }
+    .footer-cta-bar {
+      background: rgba(232, 101, 10, 0.08);
+      border-bottom: 1px solid rgba(232, 101, 10, 0.1);
+    }
+    .footer-cta-bar .container {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .footer-cta-bar .container { flex-direction: row; }
+    }
+    .footer-cta-bar p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+    .footer-main {
+      padding: 4rem 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    @media (min-width: 640px) {
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      max-width: 280px;
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .footer-brand .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      transition: all 0.3s ease;
+    }
+    .footer-brand .social-link:hover {
+      color: var(--orange);
+      background: var(--orange-10);
+    }
+    .footer-brand .social-link svg { width: 16px; height: 16px; }
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: white;
+      margin-bottom: 1rem;
+      letter-spacing: 0.025em;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.625rem; }
+    .footer-col a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.4);
+      transition: color 0.3s ease;
+    }
+    .footer-col a:hover { color: rgba(255,255,255,0.7); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .footer-bottom { flex-direction: row; }
+    }
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom a {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      transition: color 0.3s ease;
+    }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.5); }
+    .back-to-top {
+      width: 32px;
+      height: 32px;
+      border-radius: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .back-to-top:hover {
+      color: var(--orange);
+      background: var(--orange-10);
+    }
+    .back-to-top svg { width: 14px; height: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       NAVBAR
+       ============================================ -->
+  <nav class="navbar transparent" id="navbar">
+    <div class="scroll-progress" id="scrollProgress" style="width: 0%"></div>
+    <div class="container">
+      <a href="#hero" class="navbar-logo">
+        <img
+          id="navLogo"
+          src="https://d2xsxph8kpxj0f.cloudfront.net/310519663080505285/3D7ksVmqKKcyWza558Ehrp/marttech-logo-white_1881be79.png"
+          alt="Marttech - Desenvolvimento de Software"
+        />
+      </a>
+      <div class="navbar-links">
+        <a href="#hero" class="active">Início</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#segmentos">Segmentos</a>
+        <a href="#processo">Como Funciona</a>
+        <a href="#contato">Contato</a>
+        <a href="#contato" class="navbar-cta">Fale Conosco</a>
+      </div>
+      <button class="navbar-mobile-toggle" onclick="toggleMobile()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="navbar-mobile" id="mobileMenu">
+      <a href="#hero" onclick="closeMobile()">Início</a>
+      <a href="#solucoes" onclick="closeMobile()">Soluções</a>
+      <a href="#segmentos" onclick="closeMobile()">Segmentos</a>
+      <a href="#processo" onclick="closeMobile()">Como Funciona</a>
+      <a href="#contato" onclick="closeMobile()">Contato</a>
+      <a href="#contato" class="navbar-cta" onclick="closeMobile()">Fale Conosco</a>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663080505285/3D7ksVmqKKcyWza558Ehrp/hero-bg-2cxWyVqFHRVwKqVEXxfKBx.webp" alt="" />
+      <div class="hero-bg-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left: Copy -->
+        <div>
+          <div class="hero-eyebrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Da <span class="emphasis" style="color: white;">pequena</span> ideia à <span class="emphasis" style="color: white;">grande</span> solução digital
+          </div>
+
+          <h1>
+            Precisa de um sistema ou software?
+            <span class="orange-line">A gente faz.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Criamos <strong>sistemas sob medida</strong> para empresas que querem
+            parar de perder tempo com planilhas, retrabalho e ferramentas que não
+            resolvem. <strong>Projetos a partir de R$10 mil.</strong>
+          </p>
+          <p class="hero-sub-small">
+            Sem compromisso. Conte o que precisa e receba uma proposta clara em até 24h.
+          </p>
+
+          <div class="hero-badges">
+            <div class="trust-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>+100 empresas atendidas</span>
+            </div>
+            <div class="trust-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>15 anos de experiência</span>
+            </div>
+            <div class="trust-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Nota 5.0 no Google</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="hero-form-card" style="position: relative;">
+          <div class="form-accent"></div>
+          <h3>Fale com um especialista agora</h3>
+          <p class="form-sub">Conte o que você precisa. A gente responde rápido.</p>
+          <form class="form-fields" onsubmit="handleHeroForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" id="hero-nome" required />
+                <label for="hero-nome">Seu nome</label>
+              </div>
+              <div class="form-group">
+                <input type="text" id="hero-empresa" />
+                <label for="hero-empresa">Nome da empresa</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="hero-tel" required />
+              <label for="hero-tel">WhatsApp com DDD</label>
+            </div>
+            <div class="form-group">
+              <textarea id="hero-msg" rows="3"></textarea>
+              <label for="hero-msg">O que você precisa resolver?</label>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+              Quero resolver meu problema
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+          <div class="form-microcopy">
+            <span><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Sem compromisso</span>
+            <span><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Sem enrolação</span>
+            <span><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Resposta em 24h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PAIN POINTS SECTION
+       ============================================ -->
+  <section class="pain-section section-padding" id="dores">
+    <div class="section-divider-top"></div>
+    <div class="bg-accent"></div>
+    <div class="container" style="position: relative; z-index: 10;">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Isso te parece familiar?</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 3rem;">
+        <div>
+          <p class="pain-heading">
+            A maioria das <span class="emphasis-orange">pequenas e médias empresas</span> perde
+            <span class="emphasis-orange">tempo e dinheiro</span> com ferramentas que não foram feitas
+            para a sua realidade.
+          </p>
+          <p class="pain-amplify">
+            Se você sente que algo poderia <span class="emphasis-orange">funcionar melhor</span>,
+            provavelmente pode. E cada dia que passa sem resolver é um dia a mais de
+            <span class="emphasis-orange">prejuízo silencioso</span>.
+          </p>
+          <p class="pain-cta-text">
+            Não precisa continuar assim.
+            <a href="#contato">Vamos conversar sobre o que dá para melhorar →</a>
+          </p>
+        </div>
+        <div class="pain-image">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663080505285/3D7ksVmqKKcyWza558Ehrp/pain-points-rZLqBi4xK2VkPGxMvGbkjN.webp" alt="Problemas comuns de gestão" />
+          <div class="overlay"></div>
+          <div class="overlay-text">
+            <p>Reconhece essa situação?</p>
+            <p>A maioria dos nossos clientes começou exatamente assim.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SOLUTION SECTION
+       ============================================ -->
+  <section class="solution-section section-padding" id="solucoes">
+    <div class="section-divider-top"></div>
+    <div class="bg-accent"></div>
+    <div class="container" style="position: relative; z-index: 10;">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Como a gente resolve</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 5rem;">
+        <div>
+          <h2 style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.875rem, 4vw, 3rem); color: var(--gray-900); line-height: 1.2;">
+            Um sistema feito sob medida, <span style="color: var(--orange);">do seu tamanho.</span>
+          </h2>
+        </div>
+        <div style="padding-top: 1rem;">
+          <p style="color: var(--gray-500); font-size: 1.125rem; line-height: 1.7; margin-bottom: 1rem;">
+            Não importa se você precisa de algo simples ou de um sistema completo.
+            A gente entende o seu problema, desenha a melhor solução e entrega funcionando.
+          </p>
+          <p style="color: var(--gray-400); font-size: 1rem;">
+            Com <strong style="color: var(--gray-600);">prazo combinado</strong> e
+            <strong style="color: var(--gray-600);">sem surpresas no orçamento</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dashboard image -->
+      <div class="solution-dashboard">
+        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663080505285/3D7ksVmqKKcyWza558Ehrp/solution-dashboard-MMtVD6BhoxJgxUqEwdQxHg.webp" alt="Exemplo de sistema personalizado" />
+        <div class="overlay"></div>
+        <div class="overlay-text">
+          <p>Cada sistema é único</p>
+          <p>Pensado e construído para a realidade da sua empresa — não o contrário.</p>
+        </div>
+      </div>
+
+      <!-- Solution cards -->
+      <div class="grid-3" style="margin-bottom: 5rem;">
+        <!-- Card 1 -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.375rem; color: var(--gray-900); margin-bottom: 1.25rem;">
+            Feito para o Seu Dia a Dia
+          </h3>
+          <div class="before-after">
+            <div class="before"><span class="dot"></span><span>Antes: 3 sistemas + planilhas + WhatsApp</span></div>
+            <div class="after"><span class="dot"></span><span>Depois: tudo num lugar só, do seu jeito</span></div>
+          </div>
+          <p style="color: var(--gray-500); line-height: 1.6; flex: 1;">
+            Nada de funcionalidades que você nunca vai usar. Criamos exatamente o que a sua empresa precisa — um sistema que qualquer pessoa da equipe consegue usar sem treinamento complicado.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.375rem; color: var(--gray-900); margin-bottom: 1.25rem;">
+            Cresce Junto com Você
+          </h3>
+          <div class="before-after">
+            <div class="before"><span class="dot"></span><span>Antes: trocar de sistema a cada crescimento</span></div>
+            <div class="after"><span class="dot"></span><span>Depois: novas funções quando você precisar</span></div>
+          </div>
+          <p style="color: var(--gray-500); line-height: 1.6; flex: 1;">
+            Começou pequeno? Sem problema. Seu sistema ganha novas funcionalidades conforme sua empresa cresce. Sem trocar tudo, sem começar do zero.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.375rem; color: var(--gray-900); margin-bottom: 1.25rem;">
+            Tudo Seu, Para Sempre
+          </h3>
+          <div class="before-after">
+            <div class="before"><span class="dot"></span><span>Antes: preso a mensalidades e fornecedores</span></div>
+            <div class="after"><span class="dot"></span><span>Depois: o sistema é 100% seu</span></div>
+          </div>
+          <p style="color: var(--gray-500); line-height: 1.6; flex: 1;">
+            O sistema que construímos pertence a você. Sem mensalidades eternas, sem depender de ninguém para fazer mudanças. É um investimento que fica com a sua empresa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-value">100+</div>
+          <p class="stat-label">Empresas confiam na Marttech</p>
+        </div>
+        <div class="stat">
+          <div class="stat-value">15 anos</div>
+          <p class="stat-label">Construindo software sob medida</p>
+        </div>
+        <div class="stat">
+          <div class="stat-value">500+</div>
+          <p class="stat-label">Projetos entregues com sucesso</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SEGMENTS SECTION
+       ============================================ -->
+  <section class="segments-section section-padding" id="segmentos">
+    <div class="section-divider-top"></div>
+    <div class="bg-accent"></div>
+    <div class="container" style="position: relative; z-index: 10;">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Quem a gente atende</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 4rem;">
+        <div>
+          <h2 style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.875rem, 4vw, 3rem); color: var(--gray-900); line-height: 1.2;">
+            Experiência real em <span style="color: var(--orange);">diversos segmentos.</span>
+          </h2>
+        </div>
+        <div style="padding-top: 1rem;">
+          <p style="color: var(--gray-500); font-size: 1.125rem; line-height: 1.7;">
+            Cada negócio tem suas particularidades. Já atendemos empresas de diferentes
+            setores e sabemos que <strong style="color: var(--gray-700);">entender o seu mercado é o primeiro passo</strong> para
+            criar a solução certa.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <!-- Segment cards -->
+        <div class="card" style="padding: 1.5rem;">
+          <div class="icon-box-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><path d="M22 10 A2 2 0 0 1 20 12 A2 2 0 0 1 18 10 A2 2 0 0 1 22 10"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.5rem;">Saúde e Clínicas</h3>
+          <p style="color: var(--gray-500); font-size: 0.875rem; line-height: 1.5; flex: 1;">Agendamentos, prontuários e gestão de pacientes.</p>
+          <p class="segment-example">Ex: Sistema de agendamento online com confirmação automática por WhatsApp</p>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <div class="icon-box-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.5rem;">Comércio e Varejo</h3>
+          <p style="color: var(--gray-500); font-size: 0.875rem; line-height: 1.5; flex: 1;">Controle de estoque, vendas e integração com marketplaces.</p>
+          <p class="segment-example">Ex: Painel de vendas com controle de estoque em tempo real</p>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <div class="icon-box-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.5rem;">Logística e Transporte</h3>
+          <p style="color: var(--gray-500); font-size: 0.875rem; line-height: 1.5; flex: 1;">Rastreamento, roteirização e gestão de entregas.</p>
+          <p class="segment-example">Ex: Sistema de rastreamento de entregas com notificação ao cliente</p>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <div class="icon-box-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.5rem;">Serviços e Consultorias</h3>
+          <p style="color: var(--gray-500); font-size: 0.875rem; line-height: 1.5; flex: 1;">CRM, propostas, contratos e controle de horas.</p>
+          <p class="segment-example">Ex: Sistema de gestão de projetos com timesheet automático</p>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <div class="icon-box-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.5rem;">Educação e Cursos</h3>
+          <p style="color: var(--gray-500); font-size: 0.875rem; line-height: 1.5; flex: 1;">Matrículas, plataformas de ensino e gestão de alunos.</p>
+          <p class="segment-example">Ex: Plataforma de cursos online com área do aluno</p>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <div class="icon-box-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.5rem;">Imobiliário e Construção</h3>
+          <p style="color: var(--gray-500); font-size: 0.875rem; line-height: 1.5; flex: 1;">Gestão de obras, contratos e acompanhamento de projetos.</p>
+          <p class="segment-example">Ex: Sistema de vistoria com fotos e checklist digital</p>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <div class="icon-box-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.5rem;">Alimentação e Restaurantes</h3>
+          <p style="color: var(--gray-500); font-size: 0.875rem; line-height: 1.5; flex: 1;">Pedidos, delivery, controle de cozinha e financeiro.</p>
+          <p class="segment-example">Ex: Sistema de pedidos com integração ao iFood e Rappi</p>
+        </div>
+
+        <div class="card" style="padding: 1.5rem;">
+          <div class="icon-box-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.5rem;">Indústria e Produção</h3>
+          <p style="color: var(--gray-500); font-size: 0.875rem; line-height: 1.5; flex: 1;">Controle de produção, qualidade e rastreabilidade.</p>
+          <p class="segment-example">Ex: Dashboard de produção com indicadores em tempo real</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 3.5rem; text-align: center;">
+        <p style="color: var(--gray-400); font-size: 1rem;">
+          Não encontrou o seu segmento?
+          <a href="#contato" style="color: var(--orange); font-weight: 500;">Fale com a gente</a>.
+          Se existe um processo, a gente cria o sistema.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       DIFFERENTIALS SECTION
+       ============================================ -->
+  <section class="diff-section section-padding">
+    <div class="section-divider-top"></div>
+    <div class="container">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Por que a Marttech</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 4rem;">
+        <div>
+          <h2 style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.875rem, 4vw, 3rem); color: var(--gray-900); line-height: 1.2;">
+            Tecnologia de ponta, <span style="color: var(--orange);">explicada de forma simples.</span>
+          </h2>
+        </div>
+        <div style="padding-top: 1rem;">
+          <p style="color: var(--gray-500); font-size: 1.125rem; line-height: 1.7;">
+            Você não precisa entender de programação para ter um sistema de primeira.
+            A gente cuida de toda a parte técnica e entrega algo que
+            <strong style="color: var(--gray-700);">funciona, é bonito e fácil de usar</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="gap: 2rem;">
+        <!-- Diff 1 -->
+        <div class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; padding: 2rem;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; color: var(--gray-900); margin-bottom: 0.5rem;">Funciona em Qualquer Tela</h3>
+          <div class="diff-result"><span class="dot"></span><span>Acesse do celular, tablet ou computador</span></div>
+          <p style="color: var(--gray-500); line-height: 1.6; font-size: 0.9375rem; flex: 1;">
+            Sua equipe pode usar o sistema de onde estiver. Ele se adapta automaticamente a qualquer dispositivo — sem precisar instalar nada.
+          </p>
+          <div class="hover-line"></div>
+        </div>
+
+        <!-- Diff 2 -->
+        <div class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; padding: 2rem;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; color: var(--gray-900); margin-bottom: 0.5rem;">Disponível 24 Horas</h3>
+          <div class="diff-result"><span class="dot"></span><span>Acesso pela internet, de qualquer lugar</span></div>
+          <p style="color: var(--gray-500); line-height: 1.6; font-size: 0.9375rem; flex: 1;">
+            Seu sistema fica no ar o tempo todo, acessível pelo navegador. É só abrir e usar. Sem instalação, sem complicação.
+          </p>
+          <div class="hover-line"></div>
+        </div>
+
+        <!-- Diff 3 -->
+        <div class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; padding: 2rem;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; color: var(--gray-900); margin-bottom: 0.5rem;">Seus Dados Protegidos</h3>
+          <div class="diff-result"><span class="dot"></span><span>Mesma segurança de bancos e grandes empresas</span></div>
+          <p style="color: var(--gray-500); line-height: 1.6; font-size: 0.9375rem; flex: 1;">
+            Usamos as mesmas tecnologias de proteção que bancos utilizam. Seus dados ficam seguros e só quem você autorizar pode acessar.
+          </p>
+          <div class="hover-line"></div>
+        </div>
+
+        <!-- Diff 4 -->
+        <div class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; padding: 2rem;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; color: var(--gray-900); margin-bottom: 0.5rem;">Conecta com Tudo</h3>
+          <div class="diff-result"><span class="dot"></span><span>Nota fiscal, banco, WhatsApp e mais</span></div>
+          <p style="color: var(--gray-500); line-height: 1.6; font-size: 0.9375rem; flex: 1;">
+            Precisa que o sistema converse com outras ferramentas? A gente faz a integração para que tudo funcione junto, sem retrabalho manual.
+          </p>
+          <div class="hover-line"></div>
+        </div>
+
+        <!-- Diff 5 -->
+        <div class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; padding: 2rem;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; color: var(--gray-900); margin-bottom: 0.5rem;">Suporte de Verdade</h3>
+          <div class="diff-result"><span class="dot"></span><span>Gente real que conhece o seu sistema</span></div>
+          <p style="color: var(--gray-500); line-height: 1.6; font-size: 0.9375rem; flex: 1;">
+            Nada de chatbot ou fila de espera. Quando precisar de ajuda, vai falar com pessoas que participaram da construção do seu sistema.
+          </p>
+          <div class="hover-line"></div>
+        </div>
+
+        <!-- Diff 6 -->
+        <div class="card" style="position: relative; display: flex; flex-direction: column; height: 100%; padding: 2rem;">
+          <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; color: var(--gray-900); margin-bottom: 0.5rem;">Números na Hora</h3>
+          <div class="diff-result"><span class="dot"></span><span>Relatórios automáticos para tomar decisões</span></div>
+          <p style="color: var(--gray-500); line-height: 1.6; font-size: 0.9375rem; flex: 1;">
+            Chega de montar relatório na mão. O sistema gera os números que você precisa para decidir com confiança, quando precisar.
+          </p>
+          <div class="hover-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PROCESS SECTION (DARK)
+       ============================================ -->
+  <section class="process-section section-padding" id="processo">
+    <div class="grid-pattern"></div>
+    <div class="transition-from-light"></div>
+
+    <!-- Decorative blobs -->
+    <div style="position: absolute; top: 0; right: 0; width: 400px; height: 400px; background: rgba(232, 101, 10, 0.06); border-radius: 50%; filter: blur(60px); pointer-events: none;"></div>
+    <div style="position: absolute; bottom: 0; left: 0; width: 300px; height: 300px; background: rgba(59, 130, 246, 0.04); border-radius: 50%; filter: blur(60px); pointer-events: none;"></div>
+
+    <div class="container" style="position: relative; z-index: 10;">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Como funciona</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 5rem;">
+        <div>
+          <h2 style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.875rem, 4vw, 3rem); color: white; line-height: 1.2;">
+            Do primeiro contato ao sistema pronto, <span style="color: var(--orange);">sem enrolação.</span>
+          </h2>
+        </div>
+        <div style="padding-top: 1rem;">
+          <p style="color: rgba(255,255,255,0.6); font-size: 1.125rem; line-height: 1.7; margin-bottom: 0.75rem;">
+            A gente sabe que quem precisa de um sistema tem pressa para resolver um problema.
+            Por isso, nosso processo é <strong style="color: rgba(255,255,255,0.9);">organizado, com prazos definidos</strong> e
+            acompanhamento constante.
+          </p>
+          <p style="color: rgba(255,255,255,0.4); font-size: 1rem;">
+            Você sempre sabe o que está acontecendo — e quando vai ficar pronto.
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="process-timeline">
+        <div class="timeline-line"></div>
+
+        <!-- Step 1 -->
+        <div class="process-step">
+          <div class="step-node">
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span class="step-number">01</span>
+          </div>
+          <div class="step-content">
+            <span class="step-benefit">Gratuita e sem compromisso</span>
+            <h3 class="step-title">Conversa Inicial</h3>
+            <p class="step-desc">Você conta o que precisa. A gente escuta, faz as perguntas certas e já dá uma ideia do que é possível fazer, quanto tempo leva e quanto custa.</p>
+            <p class="step-highlight">Sem formulário complicado. É uma conversa de verdade.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-step">
+          <div class="step-node">
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+            </div>
+            <span class="step-number">02</span>
+          </div>
+          <div class="step-content">
+            <span class="step-benefit">Tudo por escrito, sem surpresas</span>
+            <h3 class="step-title">Proposta Clara</h3>
+            <p class="step-desc">Você recebe um documento com tudo explicado: o que vai ser feito, em quanto tempo e por qual valor. Cada etapa descrita para você acompanhar.</p>
+            <p class="step-highlight">Você aprova antes de começar. Sem letras miúdas.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-step">
+          <div class="step-node">
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <span class="step-number">03</span>
+          </div>
+          <div class="step-content">
+            <span class="step-benefit">Você vê o progresso toda semana</span>
+            <h3 class="step-title">Construção com Acompanhamento</h3>
+            <p class="step-desc">O sistema é construído em etapas curtas. A cada semana, você vê o que foi feito, testa e dá feedback. A gente ajusta na hora.</p>
+            <p class="step-highlight">Nada fica no escuro. Você participa de cada decisão.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="process-step">
+          <div class="step-node">
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M10 10.3c.2-.4.5-.8.9-1a2.1 2.1 0 0 1 2.6.4c.3.4.5.8.5 1.3 0 1.3-2 2-2 2"/><path d="M12 17h.01"/></svg>
+            </div>
+            <span class="step-number">04</span>
+          </div>
+          <div class="step-content">
+            <span class="step-benefit">Tudo funciona antes de ir pro ar</span>
+            <h3 class="step-title">Testes e Ajustes</h3>
+            <p class="step-desc">Antes de entregar, testamos cada funcionalidade para garantir que tudo funciona como deveria. Se precisar de ajuste, resolve antes do lançamento.</p>
+            <p class="step-highlight">Qualidade garantida. Sem surpresas na entrega.</p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="process-step">
+          <div class="step-node">
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </div>
+            <span class="step-number">05</span>
+          </div>
+          <div class="step-content">
+            <span class="step-benefit">A gente não some depois</span>
+            <h3 class="step-title">Entrega e Suporte</h3>
+            <p class="step-desc">Entregamos o sistema funcionando, treinamos sua equipe e ficamos disponíveis para ajudar. E o melhor: o sistema é 100% seu.</p>
+            <p class="step-highlight">Suporte real, de quem construiu o sistema.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div style="margin-top: 4rem; text-align: center;">
+        <a href="#contato" class="btn-primary">
+          Quero começar meu projeto
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="transition-to-light"></div>
+  </section>
+
+  <!-- ============================================
+       SOCIAL PROOF SECTION
+       ============================================ -->
+  <section class="social-section section-padding">
+    <div class="section-divider-top"></div>
+    <div class="bg-accent"></div>
+    <div class="container" style="position: relative; z-index: 10;">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Quem já confiou na gente</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 4rem;">
+        <div>
+          <h2 style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.875rem, 4vw, 3rem); color: var(--gray-900); line-height: 1.2;">
+            Resultados reais de <span style="color: var(--orange);">empresas como a sua.</span>
+          </h2>
+        </div>
+        <div style="padding-top: 1rem;">
+          <p style="color: var(--gray-500); font-size: 1.125rem; line-height: 1.7; margin-bottom: 1rem;">
+            Não somos nós que dizemos que somos bons. São nossos clientes.
+            Veja o que eles falam sobre trabalhar com a Marttech.
+          </p>
+          <!-- Google Reviews badge -->
+          <div class="google-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.375rem;">
+                <span class="score">5,0</span>
+                <span style="color: #FACC15;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
+              <span class="source">Google Reviews</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured testimonial + team image -->
+      <div class="grid-2" style="margin-bottom: 2.5rem;">
+        <div class="team-image">
+          <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663080505285/3D7ksVmqKKcyWza558Ehrp/team-collaboration-BKbKeJcaAnpS89u7BwUCou.webp" alt="Equipe Marttech" />
+          <div class="overlay"></div>
+          <div class="overlay-text">
+            <p>Um time que entende o seu negócio</p>
+            <p>Profissionais experientes dedicados ao sucesso do seu projeto</p>
+          </div>
+        </div>
+
+        <!-- Featured testimonial — Alexandre Ballestero -->
+        <div class="testimonial-featured">
+          <div style="position: absolute; top: 0; right: 0; width: 160px; height: 160px; background: rgba(232, 101, 10, 0.05); border-radius: 50%; filter: blur(60px); pointer-events: none;"></div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: rgba(232, 101, 10, 0.2); margin-bottom: 1.5rem;"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          <blockquote>
+            "Muito satisfeito com o serviço prestado e com o profissionalismo da empresa. Estão constantemente em busca de atender as necessidades do cliente e são competentes em sugerir inovações e funcionalidades úteis ao desenvolvimento do software."
+          </blockquote>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <div class="testimonial-author">
+              <div class="avatar" style="background: #4285F4;">A</div>
+              <div>
+                <span class="name">Alexandre Ballestero</span>
+                <span class="reviews">8 avaliações</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="color: #FACC15;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span style="color: var(--gray-300);">|</span>
+              <span style="color: var(--gray-400); font-size: 0.75rem;">Google Reviews</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supporting testimonial — Guilherme Lima -->
+      <div style="max-width: 42rem; margin: 0 auto;">
+        <div class="card" style="padding: 1.75rem 2rem;">
+          <div style="display: flex; gap: 2px; margin-bottom: 1rem;">
+            <span style="color: #FACC15;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 1.25rem;">
+            "Excelente experiência com a Marttech. Equipe comprometida e atenciosa, sempre buscando entregar o melhor resultado. Recomendo para quem busca qualidade e profissionalismo no desenvolvimento de software."
+          </p>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+            <div class="testimonial-author">
+              <div class="avatar" style="background: #34A853; width: 36px; height: 36px; font-size: 0.75rem;">G</div>
+              <div>
+                <span class="name">Guilherme Lima</span>
+                <span class="reviews">2 avaliações</span>
+              </div>
+            </div>
+            <span style="color: var(--gray-400); font-size: 0.75rem;">Google Reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CTA SECTION (DARK)
+       ============================================ -->
+  <section class="cta-section section-padding" id="contato">
+    <div class="grid-pattern"></div>
+    <div class="transition-from-light"></div>
+
+    <!-- Decorative blobs -->
+    <div style="position: absolute; top: 80px; left: 0; width: 400px; height: 400px; background: rgba(232, 101, 10, 0.06); border-radius: 50%; filter: blur(60px); pointer-events: none;"></div>
+    <div style="position: absolute; bottom: 0; right: 0; width: 300px; height: 300px; background: rgba(59, 130, 246, 0.04); border-radius: 50%; filter: blur(60px); pointer-events: none;"></div>
+
+    <div class="container" style="position: relative; z-index: 10;">
+      <div class="grid-2" style="gap: 3.5rem;">
+        <!-- Left: CTA copy -->
+        <div>
+          <div class="eyebrow">
+            <div class="eyebrow-line"></div>
+            <span class="eyebrow-text">Vamos conversar</span>
+          </div>
+
+          <h2 style="font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.875rem, 4vw, 3rem); color: white; line-height: 1.2; margin-bottom: 1.5rem;">
+            Tem uma ideia? <span style="color: var(--orange);">A gente transforma em software.</span>
+          </h2>
+
+          <p style="color: rgba(255,255,255,0.6); font-size: 1.125rem; line-height: 1.7; margin-bottom: 0.75rem;">
+            Pode ser um sistema simples para organizar sua operação ou algo mais robusto
+            para escalar o negócio. <strong style="color: rgba(255,255,255,0.9);">Não existe projeto pequeno demais</strong> — existe
+            solução certa para cada necessidade.
+          </p>
+          <p style="color: rgba(255,255,255,0.4); font-size: 1rem; margin-bottom: 1rem;">
+            Cada dia que passa sem resolver é um dia a mais de retrabalho, erro e dinheiro perdido.
+            A primeira conversa é por nossa conta.
+          </p>
+
+          <!-- Trust signals -->
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;">
+            <div class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span style="color: rgba(255,255,255,0.6);">Sem compromisso</span></div>
+            <div class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span style="color: rgba(255,255,255,0.6);">Resposta em até 24h</span></div>
+            <div class="trust-badge"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span style="color: rgba(255,255,255,0.6);">Conversa real, sem robô</span></div>
+          </div>
+
+          <!-- Contact info -->
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <p class="contact-label">WhatsApp</p>
+                <p class="contact-value">(11) 98850-5506</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <p class="contact-label">Email</p>
+                <p class="contact-value">contato@marttech.com.br</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <p class="contact-label">Escritórios
+</p>
+                <p class="contact-value">São Paulo, SP | Curitiba, PR</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <p>&copy; 2024 Marttech — Desenvolvimento de Software. Todos os direitos reservados.</p>
+          <p>CNPJ: 00.000.000/0001-00 | Av. Paulista, 2064 — São Paulo, SP</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/5511988505506?text=Olá! Vim pelo site e gostaria de saber mais sobre desenvolvimento de software." 
+       target="_blank" rel="noopener noreferrer"
+       class="whatsapp-btn" title="Fale conosco pelo WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <span class="whatsapp-tooltip">Fale com um especialista</span>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Navbar scroll behavior
+      const navbar = document.getElementById('navbar');
+      const logoWhite = document.getElementById('logo-white');
+      const logoColor = document.getElementById('logo-color');
+      
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile menu toggle
+      const mobileToggle = document.getElementById('mobile-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', () => {
+          mobileMenu.classList.toggle('active');
+          const icon = mobileToggle.querySelector('i');
+          if (mobileMenu.classList.contains('active')) {
+            mobileToggle.innerHTML = '<i data-lucide="x"></i>';
+          } else {
+            mobileToggle.innerHTML = '<i data-lucide="menu"></i>';
+          }
+          lucide.createIcons();
+        });
+      }
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Close mobile menu if open
+            if (mobileMenu) mobileMenu.classList.remove('active');
+          }
+        });
+      });
+
+      // Animate on scroll (Intersection Observer)
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Count up animation
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-target'));
+            const suffix = el.getAttribute('data-suffix') || '';
+            const prefix = el.getAttribute('data-prefix') || '';
+            const duration = 2000;
+            const start = Date.now();
+            
+            const animate = () => {
+              const elapsed = Date.now() - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = Math.floor(eased * target);
+              el.textContent = prefix + current + suffix;
+              
+              if (progress < 1) {
+                requestAnimationFrame(animate);
+              } else {
+                el.textContent = prefix + target + suffix;
+              }
+            };
+            
+            animate();
+            countObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('.count-up').forEach(el => {
+        countObserver.observe(el);
+      });
+
+      // Form submission
+      const forms = document.querySelectorAll('form');
+      forms.forEach(form => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          const originalText = btn.innerHTML;
+          btn.innerHTML = 'Enviando...';
+          btn.disabled = true;
+          
+          setTimeout(() => {
+            btn.innerHTML = '&#10003; Mensagem Enviada!';
+            btn.style.background = '#16a34a';
+            
+            setTimeout(() => {
+              btn.innerHTML = originalText;
+              btn.style.background = '';
+              btn.disabled = false;
+              form.reset();
+            }, 3000);
+          }, 1500);
+        });
+      });
+
+      // Scroll progress bar
+      const progressBar = document.createElement('div');
+      progressBar.style.cssText = 'position:fixed;top:0;left:0;height:3px;background:var(--orange);z-index:9999;transition:width 0.1s;width:0%';
+      document.body.appendChild(progressBar);
+      
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / docHeight) * 100;
+        progressBar.style.width = progress + '%';
+      });
+    </script>
+  </body>
+</html>
